@@ -64,9 +64,7 @@ export class Game {
     _checkWin(row, col) {
         const directions = [
             [[0, 1], [0, -1]],
-            [[1, 0], [-1, 0]],
-            [[1, 1], [-1, -1]],
-            [[1, -1], [-1, 1]]
+            [[1, 0], [-1, 0]]
         ];
 
         const player = this.board.get(row, col);
@@ -77,7 +75,7 @@ export class Game {
             for (const [dr, dc] of [dir1, dir2]) {
                 let r = row + dr;
                 let c = col + dc;
-                while (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE && this.board.get(r, c) === player) {
+                while (r > 0 && r < BOARD_SIZE - 1 && c > 0 && c < BOARD_SIZE - 1 && this.board.get(r, c) === player) {
                     line.push([r, c]);
                     r += dr;
                     c += dc;
@@ -115,7 +113,7 @@ export class Game {
 
         const lastMove = this.history.pop();
         this.board.set(lastMove.row, lastMove.col, null);
-        this.currentPlayer = lastMove.player;
+        this.currentPlayer = this.currentPlayer === PLAYERS.BLACK ? PLAYERS.WHITE : PLAYERS.BLACK;
         this._render();
     }
 

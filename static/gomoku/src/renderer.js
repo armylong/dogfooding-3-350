@@ -80,8 +80,8 @@ export class Renderer {
 
     drawLastMove(row, col) {
         const padding = CELL_SIZE;
-        const x = padding + col * CELL_SIZE;
-        const y = padding + row * CELL_SIZE;
+        const x = padding + (col + 1) * CELL_SIZE;
+        const y = padding + (row + 1) * CELL_SIZE;
 
         this.ctx.strokeStyle = COLORS.LAST_MOVE;
         this.ctx.lineWidth = 2;
